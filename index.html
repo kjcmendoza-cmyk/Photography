@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumière Studio | Wedding, Pageant & Event Photo + Film, Philippines</title>
+<meta name="description" content="Photography, videography and 4K post-production for weddings, pageants, fiestas, debuts and corporate events across the Philippines. Check your date and book online.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a href="#top" class="logo">Lumière<b>.</b>Studio</a>
+  <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#packages">Packages</a><a href="#process">Process</a></nav>
+  <div style="display:flex;align-items:center;gap:6px"><a href="#book" class="btn btn-p">Check Date &amp; Book</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button></div>
+</div></header>
+<div class="drawer" id="drawer"><a href="#work">Work</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#book">Check Date &amp; Book</a></div>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Your day, shot and cut like a <em>film</em>.</h1>
+  <p>Photo, film and editing under one roof. We shoot the moment, then finish it in our own post-production suite.</p>
+  <div class="cta"><button class="btn btn-p" id="reel"><i data-lucide="play"></i>Watch Showreel</button><a href="#book" class="btn btn-g"><i data-lucide="calendar-check"></i>Check Date Availability</a></div>
+  <div class="strip">Weddings • Pageants • Fiestas • Debuts &amp; Events • 4K Post-Production</div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <h2>Selected work</h2><p class="lead">Tap any frame to watch the film or flip through the gallery.</p>
+  <div class="filters" id="filters" role="tablist" aria-label="Filter work"></div>
+  <div class="work-grid" id="grid"></div>
+</div></section>
+
+<section class="sec" id="packages" style="background:#0c0c0f"><div class="wrap">
+  <h2>Packages</h2><p class="lead">Clear inclusions, clear prices in Philippine pesos. Every package can be adjusted to your event.</p>
+  <div class="pk-grid" id="pk"></div>
+</div></section>
+
+<section class="sec" id="process"><div class="wrap">
+  <h2>How it works</h2><p class="lead">From first message to final delivery, with nothing left to guess.</p>
+  <div class="steps">
+    <div><h3>Check your date</h3><p>Pick a date below. We tell you instantly if it's open.</p></div>
+    <div><h3>Send your brief</h3><p>Share your venue, package and pegs. We reply on Messenger.</p></div>
+    <div><h3>Reserve &amp; shoot</h3><p>Confirm with a reservation fee, then we cover your event.</p></div>
+    <div><h3>Receive your edit</h3><p>Photos and film delivered through a private download link.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="book" style="background:#0c0c0f"><div class="wrap">
+  <h2>Check date &amp; book</h2><p class="lead">Pick your event date first. Blocked dates are flagged right away.</p>
+  <div class="form-card" id="card">
+    <form id="form" novalidate><div class="fg">
+      <div class="f full"><label for="clientName">Full name</label><input id="clientName" name="clientName" autocomplete="name" required minlength="2"></div>
+      <div class="f full"><label for="contactInfo">Facebook / Messenger link or mobile number</label><input id="contactInfo" name="contactInfo" autocomplete="tel" required minlength="5" placeholder="facebook.com/yourname or 09XX XXX XXXX"></div>
+      <div class="f"><label for="eventDate">Event date</label><input type="date" id="eventDate" name="eventDate" required>
+        <div class="warn" id="warn" role="alert"><i data-lucide="calendar-x"></i>Sorry, this date is already booked! Please choose another date.</div>
+        <div class="ok" id="ok">Good news, this date is open.</div></div>
+      <div class="f"><label for="eventType">Event type</label><select id="eventType" name="eventType" required><option value="">Select type</option><option>Wedding / Prenup</option><option>Pageant</option><option>Fiesta / Festival</option><option>Other (Debut, Birthday, Corporate, etc.)</option></select></div>
+      <div class="f"><label for="venue">Venue / City</label><input id="venue" name="venue" required placeholder="e.g. Davao City"></div>
+      <div class="f"><label for="selectedPackage">Package</label><select id="selectedPackage" name="selectedPackage" required></select></div>
+      <div class="f full"><label for="notes">Notes, pegs or special requests</label><textarea id="notes" name="notes" maxlength="2000" placeholder="Theme, inspiration links, must-have shots"></textarea></div>
+    </div>
+    <button class="btn btn-p" id="submit" type="submit">Send Inquiry</button>
+    <p class="note">No payment now. We'll confirm availability and rates on Messenger.</p><span class="demo" id="demo" hidden>Demo mode: add your Firebase keys in js/firebase-config.js to save inquiries.</span></form>
+  </div>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="wrap"><span>© <span id="yr"></span> Lumière Studio. Philippines.</span><span><a href="admin.html">Studio login</a> · <a href="track.html">Track my project</a></span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <div class="lb-top"><div><h3 id="lbT"></h3><p id="lbS"></p></div><button class="lb-x" id="lbX" aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="stage" id="stage"></div>
+  <div class="lb-bot"><button class="btn btn-p" id="lbC">Want this style for your event? Inquire Now →</button></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

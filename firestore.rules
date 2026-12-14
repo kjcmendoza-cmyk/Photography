@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admin = Firebase Auth user with custom claim { admin: true } (set via Admin SDK in Phase 2)
+    function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
+
+    match /blocked_dates/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /inquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['clientName','contactInfo','eventDate','eventType','venue','selectedPackage','notes','status','totalPrice','amountPaid','isFullyPaid','driveLink','createdAt','refId'])
+        && request.resource.data.clientName is string && request.resource.data.clientName.size() >= 2 && request.resource.data.clientName.size() <= 120
+        && request.resource.data.contactInfo is string && request.resource.data.contactInfo.size() >= 5 && request.resource.data.contactInfo.size() <= 200
+        && request.resource.data.eventDate is string && request.resource.data.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 2000
+        && request.resource.data.status == 'new'
+        && request.resource.data.totalPrice == 0
+        && request.resource.data.amountPaid == 0
+        && request.resource.data.isFullyPaid == false
+        && request.resource.data.driveLink == ''
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
